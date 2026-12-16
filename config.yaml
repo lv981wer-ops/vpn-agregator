@@ -1,15 +1,13 @@
 sources:
   # https://github.com/Remiuc0ff/vpn-hiddifycode/raw/refs/heads/main/sigridforum
-  https://tgmansion.fun/sub/93b813d9d30cc2fa/wl
-  https://gidroksi.fun/free
-  # формат: чистый список vless://... или Base64 от него
-  # HTML-страницы (панели управления) НЕ поддерживаются — берите "ссылку для импорта"
+  #https://tgmansion.fun/sub/93b813d9d30cc2fa/wl
+  #https://gidroksi.fun/free
 
 testing:
   binary: "/usr/local/bin/sing-box"
   timeout_ms: 3000
-  concurrent: 20          # сколько проверок параллельно
-  speed_test: false       # на GitHub Actions лучше false
+  concurrent: 20
+  speed_test: false 
   speed_bytes: 2000000
   min_speed_mbps: 0
 
