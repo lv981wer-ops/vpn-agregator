@@ -1,6 +1,7 @@
 sources:
-  - https://tgmansion.fun/sub/93b813d9d30cc2fa
-  # добавьте свои источники сюда
+  # https://github.com/Remiuc0ff/vpn-hiddifycode/raw/refs/heads/main/sigridforum
+  https://tgmansion.fun/sub/93b813d9d30cc2fa/wl
+  https://gidroksi.fun/free
   # формат: чистый список vless://... или Base64 от него
   # HTML-страницы (панели управления) НЕ поддерживаются — берите "ссылку для импорта"
 
