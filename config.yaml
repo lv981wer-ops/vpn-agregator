@@ -12,7 +12,7 @@ sources:
 testing:
   binary: "/usr/local/bin/sing-box"
   timeout_ms: 3000
-  concurrent: 20
+  concurrent: 50
   speed_test: false
   speed_bytes: 2000000
   min_speed_mbps: 0
