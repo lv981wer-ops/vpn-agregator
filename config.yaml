@@ -5,7 +5,10 @@ sources:
   # берите именно "ссылку для импорта" из панели.
   - https://github.com/Remiuc0ff/vpn-hiddifycode/raw/refs/heads/main/sigridforum
   - https://raw.githubusercontent.com/Diversan313/apex-parser/main/subs/main/alive_full.txt
-
+  - https://tgmansion.fun/sub/93b813d9d30cc2fa/all
+  - https://hub.mos.ru/rkp/sub-roskompozor/raw/main/bl
+  - https://hub.mos.ru/rkp/sub-roskompozor/raw/main/wl
+  - https://gidroksi.fun/free
 testing:
   binary: "/usr/local/bin/sing-box"
   timeout_ms: 3000
