@@ -3,7 +3,7 @@ name: Update VPN subscription
 on:
   schedule:
     - cron: "0 * * * *"
-  workflow_dispatch: 
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -46,3 +46,42 @@ jobs:
             git commit -m "chore: update subscription $(date -u +'%Y-%m-%d %H:%M UTC')"
             git push
           fi
+
+      - name: Send Telegram notification
+        env:
+          TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PYEOF'
+          import base64, os, urllib.request, urllib.parse, datetime, sys
+
+          try:
+              with open('data/current.txt') as f:
+                  content = base64.b64decode(f.read()).decode()
+          except Exception as e:
+              print(f"skip: no subscription file ({e})")
+              sys.exit(0)
+
+          count = len([l for l in content.splitlines() if '://' in l])
+          url = f"https://raw.githubusercontent.com/{os.environ['REPO']}/main/data/current.txt"
+          now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
+
+          msg = (
+              f"✅ VPN подписка обновлена\n"
+              f"🕐 {now}\n"
+              f"🔢 Рабочих серверов: {count}\n"
+              f"🔗 {url}"
+          )
+          data = urllib.parse.urlencode({
+              'chat_id': os.environ['TG_CHAT_ID'],
+              'text': msg,
+              'disable_web_page_preview': 'true',
+          }).encode()
+          req = urllib.request.Request(
+              f"https://api.telegram.org/bot{os.environ['TG_TOKEN']}/sendMessage",
+              data=data,
+          )
+          with urllib.request.urlopen(req) as resp:
+              print(f"Telegram OK: {resp.status}, servers: {count}")
+          PYEOF
