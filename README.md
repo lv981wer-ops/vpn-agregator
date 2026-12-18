@@ -7,7 +7,7 @@
 
 ## Ссылка на подписку
 
-https://raw.githubusercontent.com/<USER>/<REPO>/main/data/current.txt
+https://raw.githubusercontent.com/lv981wer-ops/vpn-agregator/refs/heads/main/data/current.txt
 
 ## Внимание
 
