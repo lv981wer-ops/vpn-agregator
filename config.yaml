@@ -1,19 +1,16 @@
-sources:
-  # Добавьте сюда свои источники подписок.
-  # Формат: чистый список URI (vless://..., vmess://...) или Base64 от него.
-  # HTML-страницы панелей управления НЕ поддерживаются —
-  # берите именно "ссылку для импорта" из панели.
-  - https://github.com/Remiuc0ff/vpn-hiddifycode/raw/refs/heads/main/sigridforum
-  - https://raw.githubusercontent.com/Diversan313/apex-parser/main/subs/main/alive_full.txt
-  - https://hub.mos.ru/rkp/sub-roskompozor/raw/main/bl
-  - https://hub.mos.ru/rkp/sub-roskompozor/raw/main/wl
-  - https://gidroksi.fun/free
+# Источники подписок теперь хранятся в sources.txt и управляются через Telegram-бота.
+# Оставляем пустой список, чтобы не дублировать ссылки.
+# Если нужно добавить постоянный источник жёстко — впишите его в квадратные скобки:
+# sources:
+#   - https://example.com/sub/12345
+sources: []
+
 testing:
   binary: "/usr/local/bin/sing-box"
   timeout_ms: 3000
-  concurrent: 50
-  speed_test: false
-  speed_bytes: 2000000
+  concurrent: 50          # количество параллельных проверок
+  speed_test: false       # на GitHub Actions speed test лучше не включать
+  speed_bytes: 0
   min_speed_mbps: 0
 
 output:
