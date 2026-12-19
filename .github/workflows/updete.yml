@@ -48,13 +48,15 @@ jobs:
           fi
 
       - name: Send Telegram notification
+        continue-on-error: true
         env:
           TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TG_THREAD_ID: ${{ secrets.TELEGRAM_THREAD_ID }}
           REPO: ${{ github.repository }}
         run: |
           python3 - <<'PYEOF'
-          import base64, os, urllib.request, urllib.parse, datetime, sys
+          import base64, os, urllib.request, urllib.parse, urllib.error, datetime, sys
 
           try:
               with open('data/current.txt') as f:
@@ -73,15 +75,28 @@ jobs:
               f"🔢 Рабочих серверов: {count}\n"
               f"🔗 {url}"
           )
-          data = urllib.parse.urlencode({
+
+          payload = {
               'chat_id': os.environ['TG_CHAT_ID'],
               'text': msg,
               'disable_web_page_preview': 'true',
-          }).encode()
+          }
+
+          thread_id = (os.environ.get('TG_THREAD_ID') or '').strip()
+          if thread_id:
+              payload['message_thread_id'] = thread_id
+
+          data = urllib.parse.urlencode(payload).encode()
           req = urllib.request.Request(
               f"https://api.telegram.org/bot{os.environ['TG_TOKEN']}/sendMessage",
               data=data,
           )
-          with urllib.request.urlopen(req) as resp:
-              print(f"Telegram OK: {resp.status}, servers: {count}")
+
+          try:
+              with urllib.request.urlopen(req) as resp:
+                  print(f"Telegram OK: {resp.status}, servers: {count}")
+          except urllib.error.HTTPError as e:
+              body = e.read().decode()
+              print(f"Telegram API error {e.code}: {body}")
+              sys.exit(1)
           PYEOF
