@@ -6,6 +6,18 @@ from parser import parse_uri
 from tester import test_config
 from storage import Storage
 
+from pathlib import Path
+
+def load_sources(cfg):
+    sources = list(cfg.get("sources", []))
+    p = Path("sources.txt")
+    if p.exists():
+        for line in p.read_text().splitlines():
+            line = line.strip()
+            if line and not line.startswith("#"):
+                sources.append(line)
+    return list(dict.fromkeys(sources))
+  
 logging.basicConfig(level=logging.INFO,
                     format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger("agg")
@@ -57,7 +69,7 @@ def main():
     cfg = yaml.safe_load(open(args.config))
 
     uris = []
-    for s in cfg["sources"]:
+    for s in load_sources(cfg):
         got = fetch(s)
         log.info(f"source {s}: {len(got)} lines")
         uris.extend(got)
